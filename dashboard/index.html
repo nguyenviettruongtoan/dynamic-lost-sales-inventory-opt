@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>dynamic-lost-sales-inventory-opt — Interactive Analytics Dashboard</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+  :root { --bg:#0b1120; --card:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#94a3b8; --accent:#14b8a6; --blue:#38bdf8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); padding:20px; }
+  .wrap { max-width:1360px; margin:0 auto; }
+  header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom:18px; border-bottom:1px solid var(--border); padding-bottom:14px; }
+  h1 { font-size:1.45rem; color:#f8fafc; }
+  .sub { color:var(--muted); font-size:0.86rem; margin-top:4px; }
+  .badge { background:#0f2942; color:var(--blue); border:1px solid #1e3a5f; padding:4px 10px; border-radius:999px; font-size:0.78rem; font-weight:600; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-bottom:18px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .kpi .lbl { font-size:0.74rem; color:var(--muted); text-transform:uppercase; }
+  .kpi .val { font-size:1.3rem; font-weight:700; color:#f8fafc; margin-top:3px; }
+  .kpi .hint { font-size:0.74rem; color:var(--accent); margin-top:2px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(480px,1fr)); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px; }
+  .plot { width:100%; height:335px; }
+  footer { margin-top:18px; color:var(--muted); font-size:0.78rem; text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>dynamic-lost-sales-inventory-opt</h1>
+      <div class="sub">Exact C++17 Lost-Sales Bellman DP, Capped Base-Stock (Xin 2021), Dual-Sourcing TBS &amp; Censored Learning | Nguyen Viet Truong Toan (HUIT)</div>
+    </div>
+    <span class="badge">Backend: CPP17 &bull; 14 seeds &times; 15,000 periods</span>
+  </header>
+  <section class="kpis">
+    <div class="kpi"><div class="lbl">CBS Gap vs Exact DP (L=3)</div><div class="val">+1.41%</div><div class="hint">near-optimal 2-param policy</div></div>
+    <div class="kpi"><div class="lbl">Base-Stock Gap (L=3)</div><div class="val">+4.74%</div><div class="hint">suboptimal under lost sales</div></div>
+    <div class="kpi"><div class="lbl">Peak C++17 Speedup</div><div class="val">495.2&times;</div><div class="hint">vs Pure-Python mirror</div></div>
+    <div class="kpi"><div class="lbl">Runtime (Full)</div><div class="val">145.7s</div><div class="hint">C++17 + PyTorch</div></div>
+  </section>
+  <section class="grid">
+    <div class="card"><div id="p1" class="plot"></div></div>
+    <div class="card"><div id="p2" class="plot"></div></div>
+    <div class="card"><div id="p3" class="plot"></div></div>
+    <div class="card"><div id="p4" class="plot"></div></div>
+    <div class="card"><div id="p5" class="plot"></div></div>
+    <div class="card"><div id="p6" class="plot"></div></div>
+  </section>
+  <footer>All metrics computed from live C++17/PyTorch experiment CSVs &bull; Plotly CDN (&lt; 300 KB).</footer>
+</div>
+<script>
+const D = {"d1":[{"lead_time":1,"policy":"Exact DP-OPT","avg_cost_mean":4.888,"opt_gap_pct_mean":0.095},{"lead_time":1,"policy":"Capped Base-Stock (CBS)","avg_cost_mean":4.893,"opt_gap_pct_mean":0.19},{"lead_time":1,"policy":"Decaying-Pipeline Affine","avg_cost_mean":4.945,"opt_gap_pct_mean":1.259},{"lead_time":1,"policy":"Base-Stock (BS)","avg_cost_mean":4.945,"opt_gap_pct_mean":1.259},{"lead_time":1,"policy":"Constant-Order (COP)","avg_cost_mean":9.967,"opt_gap_pct_mean":104.099},{"lead_time":2,"policy":"Exact DP-OPT","avg_cost_mean":5.469,"opt_gap_pct_mean":-0.091},{"lead_time":2,"policy":"Capped Base-Stock (CBS)","avg_cost_mean":5.508,"opt_gap_pct_mean":0.614},{"lead_time":2,"policy":"Decaying-Pipeline Affine","avg_cost_mean":5.634,"opt_gap_pct_mean":2.92},{"lead_time":2,"policy":"Base-Stock (BS)","avg_cost_mean":5.634,"opt_gap_pct_mean":2.92},{"lead_time":2,"policy":"Constant-Order (COP)","avg_cost_mean":9.947,"opt_gap_pct_mean":81.713},{"lead_time":3,"policy":"Exact DP-OPT","avg_cost_mean":5.858,"opt_gap_pct_mean":0.12},{"lead_time":3,"policy":"Capped Base-Stock (CBS)","avg_cost_mean":5.934,"opt_gap_pct_mean":1.411},{"lead_time":3,"policy":"Decaying-Pipeline Affine","avg_cost_mean":6.128,"opt_gap_pct_mean":4.74},{"lead_time":3,"policy":"Base-Stock (BS)","avg_cost_mean":6.128,"opt_gap_pct_mean":4.74},{"lead_time":3,"policy":"Constant-Order (COP)","avg_cost_mean":9.853,"opt_gap_pct_mean":68.401}],"d2":[{"lead_time":1,"policy":"Base-Stock (BS)","avg_cost_mean":4.941},{"lead_time":1,"policy":"Constant-Order (COP)","avg_cost_mean":9.916},{"lead_time":1,"policy":"Capped Base-Stock (CBS)","avg_cost_mean":4.891},{"lead_time":1,"policy":"Decaying-Pipeline Affine","avg_cost_mean":4.941},{"lead_time":2,"policy":"Base-Stock (BS)","avg_cost_mean":5.627},{"lead_time":2,"policy":"Constant-Order (COP)","avg_cost_mean":9.875},{"lead_time":2,"policy":"Capped Base-Stock (CBS)","avg_cost_mean":5.492},{"lead_time":2,"policy":"Decaying-Pipeline Affine","avg_cost_mean":5.627},{"lead_time":3,"policy":"Base-Stock (BS)","avg_cost_mean":6.144},{"lead_time":3,"policy":"Constant-Order (COP)","avg_cost_mean":9.896},{"lead_time":3,"policy":"Capped Base-Stock (CBS)","avg_cost_mean":5.947},{"lead_time":3,"policy":"Decaying-Pipeline Affine","avg_cost_mean":6.144},{"lead_time":4,"policy":"Base-Stock (BS)","avg_cost_mean":6.525},{"lead_time":4,"policy":"Constant-Order (COP)","avg_cost_mean":9.979},{"lead_time":4,"policy":"Capped Base-Stock (CBS)","avg_cost_mean":6.191},{"lead_time":4,"policy":"Decaying-Pipeline Affine","avg_cost_mean":6.525},{"lead_time":6,"policy":"Base-Stock (BS)","avg_cost_mean":7.059},{"lead_time":6,"policy":"Constant-Order (COP)","avg_cost_mean":9.866},{"lead_time":6,"policy":"Capped Base-Stock (CBS)","avg_cost_mean":6.538},{"lead_time":6,"policy":"Decaying-Pipeline Affine","avg_cost_mean":7.059},{"lead_time":8,"policy":"Base-Stock (BS)","avg_cost_mean":7.423},{"lead_time":8,"policy":"Constant-Order (COP)","avg_cost_mean":9.938},{"lead_time":8,"policy":"Capped Base-Stock (CBS)","avg_cost_mean":6.725},{"lead_time":8,"policy":"Decaying-Pipeline Affine","avg_cost_mean":7.423}],"d3":[{"censoring_regime":"Heavy Censoring (~55%)","method":"Naive Uncensored Plug-in","regret_pct_mean":152.62,"est_bias":-2.008},{"censoring_regime":"Heavy Censoring (~55%)","method":"Kaplan-Meier Nonparametric","regret_pct_mean":2.745,"est_bias":-0.034},{"censoring_regime":"Heavy Censoring (~55%)","method":"Right-Censored Poisson MLE","regret_pct_mean":1.101,"est_bias":0.087},{"censoring_regime":"Heavy Censoring (~55%)","method":"Bootstrap Robust-DRO CBS","regret_pct_mean":3.654,"est_bias":0.291},{"censoring_regime":"Heavy Censoring (~55%)","method":"Oracle True Demand","regret_pct_mean":0.0,"est_bias":0.0},{"censoring_regime":"Moderate Censoring (~38%)","method":"Naive Uncensored Plug-in","regret_pct_mean":76.518,"est_bias":-1.436},{"censoring_regime":"Moderate Censoring (~38%)","method":"Kaplan-Meier Nonparametric","regret_pct_mean":3.423,"est_bias":0.01},{"censoring_regime":"Moderate Censoring (~38%)","method":"Right-Censored Poisson MLE","regret_pct_mean":1.171,"est_bias":0.061},{"censoring_regime":"Moderate Censoring (~38%)","method":"Bootstrap Robust-DRO CBS","regret_pct_mean":2.73,"est_bias":0.226},{"censoring_regime":"Moderate Censoring (~38%)","method":"Oracle True Demand","regret_pct_mean":0.0,"est_bias":0.0},{"censoring_regime":"Mild Censoring (~18%)","method":"Naive Uncensored Plug-in","regret_pct_mean":20.868,"est_bias":-0.829},{"censoring_regime":"Mild Censoring (~18%)","method":"Kaplan-Meier Nonparametric","regret_pct_mean":0.567,"est_bias":0.015},{"censoring_regime":"Mild Censoring (~18%)","method":"Right-Censored Poisson MLE","regret_pct_mean":0.719,"est_bias":0.058},{"censoring_regime":"Mild Censoring (~18%)","method":"Bootstrap Robust-DRO CBS","regret_pct_mean":2.349,"est_bias":0.195},{"censoring_regime":"Mild Censoring (~18%)","method":"Oracle True Demand","regret_pct_mean":0.0,"est_bias":0.0}],"d4":[{"demand_regime":"Poisson (Var/Mean=1.0)","exp_premium":1.0,"cbs_cost_mean":6.325,"tbs_cost_mean":6.464},{"demand_regime":"Poisson (Var/Mean=1.0)","exp_premium":2.5,"cbs_cost_mean":6.325,"tbs_cost_mean":7.638},{"demand_regime":"Poisson (Var/Mean=1.0)","exp_premium":4.5,"cbs_cost_mean":6.325,"tbs_cost_mean":8.997},{"demand_regime":"Poisson (Var/Mean=1.0)","exp_premium":6.5,"cbs_cost_mean":6.325,"tbs_cost_mean":10.052},{"demand_regime":"High-Vol NegBin (Var/Mean=3.0)","exp_premium":1.0,"cbs_cost_mean":10.965,"tbs_cost_mean":11.232},{"demand_regime":"High-Vol NegBin (Var/Mean=3.0)","exp_premium":2.5,"cbs_cost_mean":10.965,"tbs_cost_mean":11.971},{"demand_regime":"High-Vol NegBin (Var/Mean=3.0)","exp_premium":4.5,"cbs_cost_mean":10.965,"tbs_cost_mean":12.694},{"demand_regime":"High-Vol NegBin (Var/Mean=3.0)","exp_premium":6.5,"cbs_cost_mean":10.965,"tbs_cost_mean":12.861}],"d5":[{"lead_time":1,"exact_dp":4.884,"cbs_cost":4.97,"neural_cost_mean":4.986,"bs_cost":5.022},{"lead_time":2,"exact_dp":5.474,"cbs_cost":5.461,"neural_cost_mean":5.484,"bs_cost":5.58},{"lead_time":3,"exact_dp":5.851,"cbs_cost":5.839,"neural_cost_mean":5.811,"bs_cost":6.008}],"bm":[{"kernel":"CRN Policy Rollout (L=4)","speedup":93.94},{"kernel":"Exact Bellman DP (L=2)","speedup":372.16},{"kernel":"Exact Bellman DP (L=3)","speedup":495.16}]};
+const L = (t, x, y) => ({ title:{text:t,font:{color:'#f1f5f9',size:13}}, paper_bgcolor:'#111827', plot_bgcolor:'#0f172a', font:{color:'#cbd5e1',size:11}, margin:{l:58,r:20,t:42,b:46}, xaxis:{title:x,gridcolor:'#1e293b'}, yaxis:{title:y,gridcolor:'#1e293b'}, legend:{bgcolor:'rgba(17,24,39,0.75)',font:{size:10}} });
+const C = { responsive:true, displayModeBar:false };
+
+const p1Pols = ['Capped Base-Stock (CBS)','Decaying-Pipeline Affine','Base-Stock (BS)','Constant-Order (COP)'];
+Plotly.newPlot('p1', p1Pols.map(p=>{ const s=D.d1.filter(r=>r.policy===p); return {type:'scatter',mode:'lines+markers',name:p,x:s.map(r=>r.lead_time),y:s.map(r=>r.opt_gap_pct_mean)}; }), L('True Optimality Gap vs Exact Bellman DP (%)','Lead Time L','Gap (%)'), C);
+
+const p2Pols = ['Base-Stock (BS)','Constant-Order (COP)','Decaying-Pipeline Affine','Capped Base-Stock (CBS)'];
+Plotly.newPlot('p2', p2Pols.map(p=>{ const s=D.d2.filter(r=>r.policy===p); return {type:'scatter',mode:'lines+markers',name:p,x:s.map(r=>r.lead_time),y:s.map(r=>r.avg_cost_mean)}; }), L('Long Lead-Time Crossover (L = 1..8)','Lead Time L','Avg Cost'), C);
+
+const d3m = ['Naive Uncensored Plug-in','Kaplan-Meier Nonparametric','Right-Censored Poisson MLE','Bootstrap Robust-DRO CBS'];
+Plotly.newPlot('p3', d3m.map(m=>{ const s=D.d3.filter(r=>r.method===m); return {type:'bar',name:m,x:s.map(r=>r.censoring_regime),y:s.map(r=>r.regret_pct_mean)}; }), Object.assign(L('Censored-Demand Cost Regret vs Oracle (%)','Censoring Regime','Regret (%)'),{barmode:'group'}), C);
+
+const h4 = D.d4.filter(r=>r.demand_regime.includes('NegBin'));
+Plotly.newPlot('p4', [
+  {type:'scatter',mode:'lines+markers',name:'Single CBS',x:h4.map(r=>r.exp_premium),y:h4.map(r=>r.cbs_cost_mean),line:{color:'#38bdf8',width:2}},
+  {type:'scatter',mode:'lines+markers',name:'Dual TBS',x:h4.map(r=>r.exp_premium),y:h4.map(r=>r.tbs_cost_mean),line:{color:'#14b8a6',width:2}}
+], L('Dual-Sourcing TBS vs Single CBS (High-Vol NegBin)','Expedite Premium Δc','Avg Cost'), C);
+
+Plotly.newPlot('p5', [
+  {type:'bar',name:'Exact DP',x:D.d5.map(r=>'L='+r.lead_time),y:D.d5.map(r=>r.exact_dp),marker:{color:'#38bdf8'}},
+  {type:'bar',name:'CBS',x:D.d5.map(r=>'L='+r.lead_time),y:D.d5.map(r=>r.cbs_cost),marker:{color:'#14b8a6'}},
+  {type:'bar',name:'PyTorch Neural',x:D.d5.map(r=>'L='+r.lead_time),y:D.d5.map(r=>r.neural_cost_mean),marker:{color:'#a78bfa'}},
+  {type:'bar',name:'Base-Stock',x:D.d5.map(r=>'L='+r.lead_time),y:D.d5.map(r=>r.bs_cost),marker:{color:'#f87171'}}
+], Object.assign(L('PyTorch Neural Policy vs Exact DP','Lead Time','Avg Cost'),{barmode:'group'}), C);
+
+Plotly.newPlot('p6', [{type:'bar',orientation:'h',y:D.bm.map(r=>r.kernel),x:D.bm.map(r=>r.speedup),text:D.bm.map(r=>r.speedup.toFixed(1)+'×'),textposition:'outside',marker:{color:'#14b8a6'}}], Object.assign(L('Native C++17 vs Python Speedup','Speedup (log)',''),{xaxis:{type:'log',gridcolor:'#1e293b',title:'Speedup (×)'},margin:{l:165,r:45,t:42,b:44}}), C);
+</script>
+</body>
+</html>

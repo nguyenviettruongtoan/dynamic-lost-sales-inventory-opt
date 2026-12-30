@@ -1,0 +1,32 @@
+{
+  "mode": "full",
+  "backend": "cpp17",
+  "cpp_available": true,
+  "elapsed_seconds": 145.71,
+  "n_seeds": 14,
+  "n_periods": 15000,
+  "exp1": {
+    "cbs_l3_gap_pct": 1.4114940579265376,
+    "bs_l3_gap_pct": 4.739573976719576
+  },
+  "exp2": {
+    "lead_times": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8
+    ]
+  },
+  "exp3": {
+    "oracle_cost": 6.478287671232876
+  },
+  "exp4": {
+    "regimes": 2
+  },
+  "exp5": {
+    "max_speedup": 495.1563694532215,
+    "backend": "cpp17"
+  }
+}
